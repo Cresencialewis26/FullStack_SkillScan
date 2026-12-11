@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import './Login.css';
+import './login.css';
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
