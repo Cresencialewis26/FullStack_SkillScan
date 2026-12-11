@@ -1,0 +1,96 @@
+
+/* SKILLSCAN SIGNUP PAGE */
+
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #10243D, #245A91);
+  padding: 25px;
+}
+
+.signup-card {
+  background: #FFFFFF;
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px #00000030;
+}
+
+.signup-card h1 {
+  color: #245A91;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.signup-card h2 {
+  color: #10243D;
+  text-align: center;
+}
+
+.signup-card p {
+  color: #536477;
+  text-align: center;
+  margin: 12px 0 20px;
+}
+
+.signup-card label {
+  display: block;
+  color: #10243D;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+.signup-card input {
+  width: 100%;
+  padding: 13px;
+  color: #10243D;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.signup-card input::placeholder {
+  color: #8493A5;
+}
+
+.signup-card input:focus {
+  outline: none;
+  border-color: #6EA9D8;
+}
+
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: #245A91;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.signup-btn:hover {
+  background: #10243D;
+}
+
+.signup-card a {
+  color: #245A91;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.signup-card a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 25px;
+  }
+}

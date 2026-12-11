@@ -1,0 +1,286 @@
+
+/* ================================
+   SKILLSCAN - SKILL ASSESSMENT
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+.assessment-container {
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f1f5f9;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #0f172a;
+}
+
+.assessment-card {
+  width: 100%;
+  max-width: 850px;
+  padding: 38px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+}
+
+.assessment-card h1 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.assessment-card > p {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Progress */
+
+.assessment-progress {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0891b2, #06b6d4);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+/* Question details */
+
+.difficulty {
+  display: inline-block;
+  padding: 7px 14px;
+  margin-bottom: 12px;
+  color: #075985;
+  background: #e0f2fe;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.category {
+  margin: 5px 0 12px;
+  color: #0891b2;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.assessment-card h2 {
+  margin: 12px 0 24px;
+  color: #0f172a;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Answer options */
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 28px;
+}
+
+.option-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  text-align: left;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-button:hover {
+  background: #ecfeff;
+  border-color: #06b6d4;
+  color: #0e7490;
+}
+
+.option-button.selected {
+  background: #cffafe;
+  border: 2px solid #0891b2;
+  color: #164e63;
+  font-weight: 700;
+}
+
+/* Buttons */
+
+.next-button {
+  min-width: 170px;
+  padding: 13px 22px;
+  margin: 5px 8px 5px 0;
+  color: #ffffff;
+  background: #0891b2;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.next-button:hover:not(:disabled) {
+  background: #0e7490;
+  transform: translateY(-1px);
+}
+
+.next-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ================================
+   RESULT PAGE
+================================ */
+
+.result-card {
+  max-width: 900px;
+  padding: 40px;
+}
+
+.result-card h1 {
+  margin-bottom: 24px;
+  color: #0f172a;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.result-card h2 {
+  margin: 12px 0;
+  color: #0e7490;
+  font-size: 42px;
+  font-weight: 800;
+}
+
+.result-card h3 {
+  margin: 28px 0 16px;
+  padding-bottom: 10px;
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.result-card > p {
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Individual category result */
+
+.category-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 18px;
+  margin: 12px 0;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.category-result p {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.category-result strong {
+  color: #0e7490;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+/* Strengths, developing and practice areas */
+
+.result-card h3 ~ p {
+  color: #334155;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+/* Result buttons */
+
+.result-card .next-button {
+  margin-top: 25px;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+  .assessment-container {
+    padding: 18px 12px;
+  }
+
+  .assessment-card,
+  .result-card {
+    padding: 23px 18px;
+    border-radius: 14px;
+  }
+
+  .assessment-card h1,
+  .result-card h1 {
+    font-size: 25px;
+  }
+
+  .assessment-card h2 {
+    font-size: 19px;
+  }
+
+  .result-card h2 {
+    font-size: 34px;
+  }
+
+  .result-card h3 {
+    font-size: 18px;
+  }
+
+  .category-result {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .next-button {
+    width: 100%;
+    margin: 7px 0;
+  }
+}

@@ -1,0 +1,118 @@
+
+.career-page {
+  min-height: 100vh;
+  background: #f1f6ff;
+  padding: 35px;
+  font-family: Arial, sans-serif;
+  color: #102c55;
+}
+
+.career-header {
+  margin-bottom: 30px;
+}
+
+.career-header a {
+  color: #1769d2;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.career-header h1 {
+  margin-top: 25px;
+  font-size: 30px;
+  color: #102c55;
+}
+
+.career-header p {
+  color: #334155;
+  line-height: 1.6;
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.career-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  box-shadow: 0 3px 15px rgba(30, 70, 120, 0.07);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.career-card:hover {
+  transform: translateY(-4px);
+  border-color: #8bbcff;
+}
+
+.career-card.selected {
+  border-color: #1769d2;
+  background: #edf5ff;
+}
+
+.career-icon {
+  font-size: 35px;
+}
+
+.career-card h2 {
+  color: #102c55;
+  font-size: 19px;
+  margin: 15px 0;
+}
+
+.career-card h4 {
+  color: #1769d2;
+  margin: 18px 0 8px;
+}
+
+.career-card p {
+  color: #334155;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.career-card button,
+.career-continue button {
+  background: #1769d2;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.career-card.selected button {
+  background: #0c4a91;
+}
+
+.career-continue {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.career-continue button {
+  padding: 14px 35px;
+  font-size: 16px;
+}
+
+@media (max-width: 850px) {
+  .career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .career-page {
+    padding: 20px;
+  }
+}
