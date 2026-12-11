@@ -246,9 +246,8 @@ function Dashboard() {
         setHistoryLoading(true);
         setHistoryError('');
 
-        const response = await fetch(
-          `http://localhost:5000/api/assessments/history/${savedUser.id}`
-        );
+        const response = await fetch(`/api/assessments/history/${savedUser.id}`
+         );
 
         if (!response.ok) {
           throw new Error('Unable to fetch assessment history');
