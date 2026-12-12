@@ -5,6 +5,8 @@ import './signup.css';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+console.log("Backend URL:", API_URL);
+
 function Signup() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -17,6 +19,8 @@ function Signup() {
 
     try {
       setLoading(true);
+
+      console.log("Sending signup request to:", API_URL);
 
       const response = await fetch(`${API_URL}/api/auth/signup`, {
         method: 'POST',
