@@ -3,44 +3,49 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './signup.css';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Signup() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  
-const handleSignup = async (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault();
 
     try {
-        const response = await fetch('http://localhost:5000/api/auth/signup', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                name,
-                email,
-                password
-            })
-        });
+      setLoading(true);
 
-        const data = await response.json();
+      const response = await fetch(`${API_URL}/api/auth/signup`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password
+        })
+      });
 
-        if (response.ok) {
-            alert(data.message);
-            navigate('/login');
-        } else {
-            alert(data.message);
-        }
+      const data = await response.json();
+
+      if (response.ok) {
+        alert(data.message);
+        navigate('/login');
+      } else {
+        alert(data.message);
+      }
 
     } catch (error) {
-        console.error('Signup error:', error);
-        alert('Unable to connect to server. Please try again.');
+      console.error('Signup error:', error);
+      alert('Unable to connect to server. Please try again.');
+    } finally {
+      setLoading(false);
     }
-};
-
+  };
 
   return (
     <div className="signup-container">
@@ -77,7 +82,9 @@ const handleSignup = async (e) => {
             minLength={6}
           />
 
-          <button type="submit">Create Account</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Creating Account...' : 'Create Account'}
+          </button>
         </form>
 
         <p>
